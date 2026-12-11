@@ -1,15 +1,77 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CARNITRIX</title>
-<link rel="stylesheet" href="style.css">
+<style>
+body {
+  background: #000;
+  color: white;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+h1 {
+  color: #00ff00;
+  font-size: 40px;
+  letter-spacing: 4px;
+  margin-top: 40px;
+}
+#carnitrix {
+  width: 200px;
+  height: 200px;
+  margin: 40px auto;
+  border-radius: 50%;
+  border: 4px solid #00ff00;
+  box-shadow: 0 0 30px #00ff00;
+  overflow: hidden;
+  cursor: pointer;
+}
+#carnitrix img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#alien-name {
+  font-size: 28px;
+  margin-top: 20px;
+  color: #fff;
+}
+p {
+  color: #aaa;
+}
+</style>
 </head>
 <body>
+
 <h1>CARNITRIX</h1>
-<p>في هذا العالم، لم تُصنع الساعة من أجل السلام.</p>
-<div id="carnitrix" onclick="transform()">⌚</div>
-<h3 id="alien-name">بن تينيسون</h3>
-<script src="script.js"></script>
+
+<div id="carnitrix" onclick="transform()">
+  <img src="b5f34a2145f185241216d00ce395951b.jpg">
+</div>
+
+<h2 id="alien-name">بن تينيسون</h2>
+<p>اضغط على الكارنيتريكس للتحول</p>
+
+<script>
+let aliens = [
+  "بن تينيسون",
+  "هيت بلاست المظلم",
+  "دايموند هيد",
+  "وحش الكارنيتريكس",
+  "فور آرمز",
+  "إكس إل آر 8",
+  "غوست فريك",
+  "وايلد مات"
+];
+let i = 0;
+function transform() {
+  i = (i + 1) % aliens.length;
+  document.getElementById("alien-name").innerText = aliens[i];
+}
+</script>
+
 </body>
 </html>
